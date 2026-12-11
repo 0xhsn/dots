@@ -1,4 +1,15 @@
+Include config.d/*
+
 {{ if eq .chezmoi.os "darwin" -}}
+# worker: an encrypted Mac key with its passphrase in the macOS Keychain, so ssh worker,
+# cmux, and T3 ask for no Touch ID. config.d/fleet gives the address and the host key.
+Host worker
+    IdentityAgent none
+    IdentityFile ~/.ssh/id_ed25519_worker_mac
+    IdentitiesOnly yes
+    UseKeychain yes
+    AddKeysToAgent no
+
 Include ~/.orbstack/ssh/config
 
 Host *
@@ -35,8 +46,3 @@ Host wifilab
 Host sift
     HostName <sift-ip>
     User sansforensics
-
-Host worker
-    HostName worker.tail0c1753.ts.net
-    User worker
-    HostKeyAlias 192.168.1.163
